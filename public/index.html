@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI 狼人杀联机版</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <div class="page-shell">
+    <header class="hero">
+      <div>
+        <div class="tag">远程联机 · 自带 AI Bot · 无数据库版</div>
+        <h1>🐺 AI 狼人杀联机版</h1>
+        <p class="sub">把这个项目部署到服务器后，你和朋友只需要打开同一个网址，输入房间号就能远程一起玩。</p>
+      </div>
+      <button id="leaveBtn" class="ghost small hidden">退出当前房间</button>
+    </header>
+
+    <main class="layout">
+      <section id="homeCard" class="card home-card">
+        <h2>开始使用</h2>
+        <p class="hint">先输入你的昵称。你可以自己建房，也可以输入朋友给你的房间号加入。</p>
+
+        <label class="label">你的昵称</label>
+        <input id="nameInput" class="input" placeholder="例如：小明" maxlength="12" />
+
+        <label class="label">建房模式</label>
+        <select id="presetSelect" class="input">
+          <option value="classic8">经典 8 人局</option>
+          <option value="fast10">10 人速推局</option>
+          <option value="standard12">12 人标准场</option>
+        </select>
+
+        <div class="btn-row">
+          <button id="createBtn" class="primary">创建房间</button>
+        </div>
+
+        <div class="divider"></div>
+
+        <label class="label">加入房间</label>
+        <input id="roomCodeInput" class="input code-input" placeholder="输入 6 位房间号" maxlength="6" />
+        <div class="btn-row">
+          <button id="joinBtn" class="secondary">加入房间</button>
+        </div>
+      </section>
+
+      <section id="roomCard" class="hidden room-grid">
+        <div class="card">
+          <div class="room-header">
+            <div>
+              <div class="muted">房间号</div>
+              <div class="room-code-wrap">
+                <span id="roomCodeText" class="room-code">------</span>
+                <button id="copyCodeBtn" class="ghost small">复制</button>
+              </div>
+            </div>
+            <div class="right-status">
+              <div id="phaseBadge" class="phase-badge">等待中</div>
+              <div id="timerText" class="timer-text">--:--</div>
+            </div>
+          </div>
+
+          <div id="statusBanner" class="banner">正在连接服务器…</div>
+
+          <div class="info-grid">
+            <div class="info-pill">
+              <span class="muted">当前模式</span>
+              <strong id="presetLabel">-</strong>
+            </div>
+            <div class="info-pill">
+              <span class="muted">当前轮次</span>
+              <strong id="roundLabel">-</strong>
+            </div>
+            <div class="info-pill">
+              <span class="muted">在线人数</span>
+              <strong id="aliveLabel">-</strong>
+            </div>
+          </div>
+
+          <div id="hostControls" class="host-panel hidden">
+            <div class="section-title">房主操作</div>
+            <div class="btn-row wrap">
+              <select id="hostPresetSelect" class="input compact">
+                <option value="classic8">经典 8 人局</option>
+                <option value="fast10">10 人速推局</option>
+                <option value="standard12">12 人标准场</option>
+              </select>
+              <button id="changePresetBtn" class="ghost">切换模式</button>
+              <button id="addBotBtn" class="ghost">+ 加一个 AI</button>
+              <button id="removeBotBtn" class="ghost">- 删一个 AI</button>
+              <button id="startGameBtn" class="primary">开始游戏</button>
+              <button id="restartRoomBtn" class="secondary hidden">重新开一局</button>
+            </div>
+            <p class="hint">开始游戏时，如果人数不够，系统会自动补满 AI Bot。</p>
+          </div>
+
+          <div class="section-title">玩家列表</div>
+          <div id="playersList" class="players-list"></div>
+
+          <div class="btn-row top-gap">
+            <button id="readyBtn" class="secondary">我已准备</button>
+          </div>
+        </div>
+
+        <div class="side-col">
+          <div class="card">
+            <div class="section-title">你的身份与信息</div>
+            <div id="myRoleCard" class="role-card empty">游戏还没开始</div>
+          </div>
+
+          <div class="card">
+            <div class="section-title">当前操作</div>
+            <div id="actionPanel" class="action-panel empty">等房主开始游戏后，这里会显示你的夜晚行动或投票按钮。</div>
+          </div>
+        </div>
+
+        <div class="card feed-card">
+          <div class="section-title">公共消息 / 发言区</div>
+          <div id="feedList" class="feed-list"></div>
+
+          <div id="chatComposer" class="chat-composer hidden">
+            <textarea id="chatInput" class="textarea" rows="3" maxlength="180" placeholder="在白天讨论阶段输入发言…"></textarea>
+            <div class="btn-row end">
+              <button id="sendChatBtn" class="primary">发送发言</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

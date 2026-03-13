@@ -1,0 +1,14 @@
+{
+  "name": "ai-werewolf-online",
+  "version": "1.0.0",
+  "private": true,
+  "description": "可远程联机的 AI 狼人杀游戏（纯 Node.js 无数据库版）",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
